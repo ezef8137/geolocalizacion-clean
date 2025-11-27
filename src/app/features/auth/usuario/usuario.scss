@@ -1,0 +1,281 @@
+:host {
+  display: block;
+  background: #f5f7fa;
+  color: #1e293b;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* ========== Navbar ========= */
+.nav {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+}
+
+.nav-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.tab {
+  text-decoration: none;
+  color: #6b7280;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.tab:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.tab.active {
+  background-color: #10b981;
+  color: white;
+  font-weight: 600;
+}
+
+/* ========== Página General ========== */
+.usuarios-page .header {
+  margin-bottom: 24px;
+}
+
+.titulo {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.subtitulo {
+  color: #6b7280;
+}
+
+/* ========== Toolbar ========== */
+.usuarios-toolbar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.usuarios-toolbar input {
+  flex: 1;
+  background: white;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+}
+
+.usuarios-toolbar .btn.primary {
+  background: #3b82f6;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ========== Cards estadísticas ========== */
+.stats {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.stat-card.green {
+  border-left: 4px solid #10b981;
+}
+
+.stat-card.gray {
+  border-left: 4px solid #9ca3af;
+}
+
+.stat-card h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.label {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* ========== Tabla de Usuarios ========== */
+.tabla-usuarios {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+thead {
+  background: #f9fafb;
+}
+
+tr:hover {
+  background: #f1f5f9;
+}
+
+.tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.estado {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.estado.activo {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.estado.inactivo {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.editar,
+.eliminar {
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.editar:hover {
+  color: #0ea5e9;
+}
+
+.eliminar:hover {
+  color: #ef4444;
+}
+
+/* ============================================
+   MODAL (CON FIX DEFINITIVO)
+============================================ */
+
+:host ::ng-deep .modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(10px) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 999999 !important;
+}
+
+:host ::ng-deep .modal {
+  background: #f7f4ff;
+  padding: 28px;
+  width: 520px;
+  border-radius: 22px;
+  box-shadow: 0px 8px 32px rgba(0,0,0,0.18);
+  z-index: 1000000 !important;
+  position: relative !important;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-subtitle {
+  color: #6b7280;
+  margin: 4px 0 16px;
+}
+
+.modal-body label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.modal-body input,
+.modal-body select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  margin-top: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.input-password {
+  position: relative;
+}
+
+.input-password i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn.cancel {
+  background: #e5e7eb;
+  padding: 10px 20px;
+  border-radius: 14px;
+}
+
+.btn.primary {
+  background: #3b82f6;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 14px;
+}

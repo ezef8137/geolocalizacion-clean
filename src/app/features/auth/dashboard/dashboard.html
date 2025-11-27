@@ -1,0 +1,129 @@
+<!-- dashboard.component.html -->
+<header class="nav">
+  <div class="nav-left">
+    <div class="logo"><i class="bi bi-send"></i> GeoTracker</div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="tabs">
+      <a class="tab active">Inicio</a>
+      <a class="tab">Rutas</a>
+      <a class="tab">Historial de Trayecto</a>
+      <a class="tab">Usuarios</a>
+      <a class="tab">Vehículos</a>
+    </nav>
+  </div>
+
+  <!-- ❌ Eliminado: notificación y panel del navbar -->
+</header>
+
+<main class="page">
+
+  <section class="header">
+    <h1>Panel de Control</h1>
+    <p>Monitorea tu flota y gestiona tus rutas en tiempo real</p>
+  </section>
+
+  <!-- 🔥 Nueva tarjeta de alertas -->
+  <section class="grid">
+    <div class="card alert-card">
+      <div class="section-title">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Alertas de Desvío Activas
+      </div>
+
+      <p class="label muted" *ngIf="listaDesvios().length === 0">
+        No se detectaron desvíos hoy.
+      </p>
+
+      <div *ngFor="let d of listaDesvios()" class="alert-item">
+        <div class="alert-info">
+          <strong>Vehículo {{ d.vehiculo_id }}</strong>
+          <span>
+            {{ d.detalle.distancia_m | number:'1.0-1' }} m fuera de ruta
+          </span>
+          <small>{{ d.ts_utc | date:'short' }}</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarjetas superiores -->
+  <section class="grid stats">
+    <div class="card">
+      <div class="label">Vehículos Activos</div>
+      <h2>24</h2>
+      <p class="delta">+12% vs mes anterior</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Rutas Completadas</div>
+      <h2>156</h2>
+      <p class="delta">+8% vs semana anterior</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Usuarios Registrados</div>
+      <h2>89</h2>
+      <p class="delta">+5% este mes</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Ubicaciones Rastreada</div>
+      <h2>1,432</h2>
+      <p class="delta">+23% vs ayer</p>
+    </div>
+  </section>
+
+  <!-- Sección inferior -->
+  <section class="grid bottom">
+    <div class="card rutas-recientes">
+      <div class="section-title"><i class="bi bi-diagram-3"></i> Rutas Recientes</div>
+      <div class="label">Últimas rutas completadas por tu flota</div>
+
+      <div class="ruta">
+        <div class="info">
+          <strong>Ruta #1241</strong>
+          <small>Completada hace 1 hora</small>
+        </div>
+        <div class="distancia">13.2 km</div>
+      </div>
+
+      <div class="ruta">
+        <div class="info">
+          <strong>Ruta #2242</strong>
+          <small>Completada hace 2 horas</small>
+        </div>
+        <div class="distancia">14.4 km</div>
+      </div>
+    </div>
+
+    <div class="card vehiculos-transito">
+      <div class="section-title"><i class="bi bi-car-front"></i> Vehículos en Tránsito</div>
+      <div class="label">Estado actual de tu flota activa</div>
+
+      <div class="vehiculo">
+        <div class="info">
+          <strong>VH-001</strong>
+          <small>En ruta</small>
+          <div class="progress-bar">
+            <div class="progress" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="porcentaje">75%</div>
+      </div>
+
+      <div class="vehiculo">
+        <div class="info">
+          <strong>VH-002</strong>
+          <small>En ruta</small>
+          <div class="progress-bar">
+            <div class="progress" style="width: 45%"></div>
+          </div>
+        </div>
+        <div class="porcentaje">45%</div>
+      </div>
+    </div>
+  </section>
+
+</main>

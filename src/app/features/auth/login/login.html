@@ -1,0 +1,31 @@
+<div class="shell">
+  <div class="card">
+
+    <div class="card-icon">
+      <i class="bi bi-geo-alt-fill"></i>
+    </div>
+
+    <h1 class="title">Login</h1>
+    <p class="subtitle">Ingresa tus credenciales para acceder</p>
+
+    <form class="form" [formGroup]="form">
+
+      <label class="form-label">Usuario</label>
+      <div class="input-group">
+        <i class="bi bi-person"></i>
+        <input class="form-control" formControlName="email" placeholder="Ingresa tu usuario">
+      </div>
+
+      <label class="form-label">Contraseña</label>
+      <div class="input-group">
+        <i class="bi bi-lock"></i>
+        <input class="form-control" formControlName="password" type="password" placeholder="Ingresa tu contraseña">
+      </div>
+
+      <button type="submit" class="btn-accent">Iniciar Sesión</button>
+
+      <span class="forgot">¿Olvidaste tu contraseña?</span>
+
+    </form>
+  </div>
+</div>

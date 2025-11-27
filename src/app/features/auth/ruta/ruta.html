@@ -1,0 +1,178 @@
+<header class="nav">
+  <div class="nav-left">
+    <div class="logo">
+      <i class="bi bi-send"></i> GeoTracker
+    </div>
+  </div>
+  <div class="nav-center">
+    <nav class="tabs">
+      <a class="tab">Inicio</a>
+      <a class="tab active">Rutas</a>
+      <a class="tab">Historial de Trayecto</a>
+
+      <a class="tab" *ngIf="modo === 'admin'">Usuarios</a>
+      <a class="tab" *ngIf="modo === 'admin'">Vehículos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ruta-page">
+
+  <div class="header">
+    <h2 class="titulo">
+      {{ modo === 'admin' ? 'Planificación de Rutas' : 'Ruta Asignada' }}
+    </h2>
+
+    <p class="subtitulo">
+      {{ modo === 'admin'
+        ? 'Define el origen y destino para visualizar la ruta del transporte'
+        : 'Sigue la ruta asignada por tu supervisor' }}
+    </p>
+  </div>
+
+  <section class="grid rutas-layout">
+
+    <!-- ADMIN -->
+    <div class="card config-panel" *ngIf="modo === 'admin'">
+      <h3 class="section-title"><i class="bi bi-geo-alt"></i> Configurar Ruta</h3>
+      <p class="label muted">Selecciona el vehículo y define la ruta</p>
+
+      <label>Vehículo</label>
+      <select [(ngModel)]="vehiculoId" class="input-like">
+        <option *ngFor="let v of vehiculos" [value]="v.id">
+          🚗 {{ v.nombre }}
+        </option>
+      </select>
+
+      <label>Punto de Origen</label>
+      <input #origenInput type="text" [(ngModel)]="origen" placeholder="Ej: Av. Principal 123" />
+
+      <label>Punto de Destino</label>
+      <input #destinoInput type="text" [(ngModel)]="destino" placeholder="Ej: Calle Secundaria 456" />
+
+      <button class="btn primary" (click)="trazarRuta()">
+        <i class="bi bi-search"></i> Buscar Ruta
+      </button>
+
+      <button class="btn success" (click)="guardarRutaAsignada()">
+        <i class="bi bi-check2-square"></i> Asignar esta ruta
+      </button>
+
+      <div class="info">
+        <p><strong>Distancia estimada:</strong> {{ distanciaEstim }} km</p>
+        <p><strong>Tiempo estimado:</strong> {{ tiempoEstim }} min</p>
+      </div>
+    </div>
+
+    <!-- CHOFER -->
+    <div class="card config-panel" *ngIf="modo === 'chofer'">
+      <h3 class="section-title"><i class="bi bi-person-walking"></i> Ruta Asignada</h3>
+
+      <div class="ruta-info">
+        <p><strong>Origen:</strong> {{ origen }}</p>
+        <p><strong>Destino:</strong> {{ destino }}</p>
+      </div>
+
+      <h4 class="section-title" style="margin-top:20px;">
+        <i class="bi bi-list-ol"></i> Instrucciones del recorrido
+      </h4>
+
+      <div *ngFor="let paso of instrucciones" class="instruccion">
+        <i class="bi bi-arrow-right-circle"></i>
+        <span [innerHTML]="paso"></span>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="card map-panel">
+      <h3 class="section-title"><i class="bi bi-map"></i> Vista de Mapa</h3>
+      <p class="label muted">Aquí se visualizará la ruta</p>
+
+      <div class="map-wrap">
+        <google-map
+  height="100%"
+  width="100%"
+  [center]="center"
+  [zoom]="zoom"
+  [options]="{
+      mapTypeControl: true,
+      zoomControl: true,
+      streetViewControl: false
+  }">
+
+  <!-- 🟩 Polyline de ruta planificada -->
+  <map-polyline
+    *ngIf="trackRoutePath.length > 0"
+    [path]="trackRoutePath"
+    [options]="{
+      strokeColor: '#22c55e',
+      strokeOpacity: 0.9,
+      strokeWeight: 5
+    }">
+  </map-polyline>
+
+  <!-- 🟦 Polyline de recorrido real -->
+  <map-polyline
+    *ngIf="trackRealPath.length > 0"
+    [path]="trackRealPath"
+    [options]="{
+      strokeColor: '#0ea5e9',
+      strokeOpacity: 1,
+      strokeWeight: 4
+    }">
+  </map-polyline>
+
+</google-map>
+
+      </div>
+
+      <button
+        class="btn primary"
+        style="margin-top: 12px; width: auto;"
+        *ngIf="!seguimientoActivo && modo === 'admin'"
+        (click)="reanudarSeguimiento()"
+      >
+        🛰 Reanudar seguimiento en tiempo real
+      </button>
+    </div>
+
+  </section>
+
+  <!-- RUTAS ASIGNADAS HOY -->
+  <div class="card assigned-routes" *ngIf="modo === 'admin' && rutasHoy.length > 0">
+    <h3 class="section-title">
+      <i class="bi bi-list-task"></i> Rutas Asignadas Hoy
+    </h3>
+
+    <table class="tabla-rutas clean-table">
+      <thead>
+        <tr>
+          <th>Vehículo</th>
+          <th>Origen</th>
+          <th>Destino</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of rutasHoy">
+          <td>{{ r.patente }} - {{ r.marca }} {{ r.modelo }}</td>
+          <td class="cut">{{ r.origen }}</td>
+          <td class="cut">{{ r.destino }}</td>
+          <td>
+            <span class="badge estado" [ngClass]="r.estado">
+              {{ r.estado }}
+            </span>
+          </td>
+          <td class="text-center">
+            <button class="btn small view-btn" (click)="verRutaEnMapa(r)">
+              <i class="bi bi-eye"></i> Ver
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</main>

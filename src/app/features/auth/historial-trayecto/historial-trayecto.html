@@ -1,0 +1,104 @@
+<header class="nav">
+  <div class="logo">
+    <i class="bi bi-send"></i> GeoTracker
+  </div>
+  <nav class="tabs">
+    <a class="tab">Dashboard</a>
+    <a class="tab">Rutas</a>
+    <a class="tab active">Historial de Trayecto</a>
+    <a class="tab">Usuarios</a>
+    <a class="tab">Vehículos</a>
+  </nav>
+</header>
+
+<main class="historial-page">
+  <div class="header">
+    <h2 class="titulo">Historial de Rutas</h2>
+    <p class="subtitulo">Visualiza y analiza las rutas completadas por tus vehículos</p>
+  </div>
+
+  <!-- Filtros -->
+  <section class="filtros card">
+  <div class="filtro">
+    <label><i class="bi bi-calendar"></i> Fecha</label>
+    <input type="date" [(ngModel)]="fechaSeleccionada" />
+  </div>
+
+  <div class="filtro">
+    <label><i class="bi bi-truck"></i> Vehículo</label>
+    <select [(ngModel)]="vehiculoSeleccionado">
+      <option value="" disabled selected>Selecciona</option>
+      <option *ngFor="let v of vehiculos" [value]="v.id">{{ v.nombre }}</option>
+    </select>
+  </div>
+
+  <div class="filtro">
+    <button class="btn primary" (click)="buscarTrayecto()">
+      <i class="bi bi-search"></i> Buscar
+    </button>
+  </div>
+
+  <!-- 🔹 Controles de animación -->
+  <div class="filtro">
+    <button class="btn accent" (click)="iniciarAnimacion()" [disabled]="trayectoPath.length === 0 || animando">
+      ▶ Reproducir
+    </button>
+    <button class="btn danger" (click)="detenerAnimacion()" [disabled]="!animando">
+      ⏹ Detener
+    </button>
+  </div>
+</section>
+
+  <!-- Contenido Principal -->
+  <section class="grid historial-layout">
+    <div class="card map-wrap">
+      <h3 class="section-title"><i class="bi bi-map"></i> Visualización de Ruta</h3>
+      <p class="label muted" *ngIf="trayectoPath.length === 0">Selecciona una ruta de la tabla para visualizarla</p>
+
+      <div class="map-box">
+        <google-map 
+          [center]="center"
+          [zoom]="zoom"
+          height="100%"
+          width="100%">
+
+          <!-- Línea del trayecto -->
+          <map-polyline
+            *ngIf="trayectoPath.length > 0"
+            [path]="trayectoPath"
+            [options]="polyOptions">
+          </map-polyline>
+
+          <!-- Punto inicio -->
+          <map-marker
+            *ngIf="inicio"
+            [position]="inicio"
+            [label]="{ text: 'Inicio', color: 'white' }"
+            [options]="startMarkerOptions">
+          </map-marker>
+
+          <!-- Punto fin -->
+          <map-marker
+            *ngIf="fin"
+            [position]="fin"
+            [label]="{ text: 'Fin', color: 'white' }"
+            [options]="endMarkerOptions">
+          </map-marker>
+
+          <!-- Auto animado -->
+          <map-marker
+            *ngIf="autoPos"
+            [position]="autoPos"
+            [options]="autoMarkerOptions">
+          </map-marker>
+
+        </google-map>
+      </div>
+    </div>
+
+    <div class="card trayectos">
+      <h3 class="section-title"><i class="bi bi-clock-history"></i> Trayectos Registrados</h3>
+      <p class="label muted">Resultados visibles en el mapa</p>
+    </div>
+  </section>
+</main>

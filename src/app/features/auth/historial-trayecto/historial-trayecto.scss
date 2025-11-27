@@ -1,0 +1,245 @@
+:host {
+  display: block;
+  background: #f5f7fa;
+  color: #1e293b;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.nav {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+}
+.tab {
+  text-decoration: none;
+  color: #6b7280;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 10px;
+}
+.tab:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+.tab.active {
+  background-color: #10b981;
+  color: white;
+}
+
+/* Títulos */
+.header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+.subtitulo {
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Filtros */
+.filtros.card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  align-items: end; /* Alinea más compacto */
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtro label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtro input,
+.filtro select {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 0.95rem;
+}
+
+/* Grid de contenido */
+.historial-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .historial-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.label.muted {
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+/* Mapa */
+.map-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  height: 400px; /* Más compacto */
+  border-radius: 12px;
+  border: 2px dashed #d1d5db;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.9rem;
+  gap: 8px;
+}
+
+/* Trayectos */
+.trayecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 1px solid #e5e7eb;
+  padding: 14px 0;
+}
+.trayecto:first-child {
+  border-top: none;
+}
+
+.trayecto .info p {
+  margin: 2px 0;
+}
+.trayecto .extra {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.badge.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+google-map {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 12px;
+}
+
+.btn {
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+}
+.btn.primary {
+  background: #10b981;
+  color: white;
+}
+.btn.danger {
+  background: #ef4444;
+  color: white;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn.accent {
+  background: #10b981;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.accent:hover {
+  background: #0f766e;
+}
+
+.my-swal-toast {
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+  min-width: 220px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15) !important;
+}
+
+.my-swal-toast {
+  min-width: 180px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+}
+
+/* Animación slide-in */
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.my-swal-toast {
+  animation: slide-in-right 0.35s ease-out !important;
+}

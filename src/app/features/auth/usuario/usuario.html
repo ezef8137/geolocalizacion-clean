@@ -1,0 +1,131 @@
+<header class="nav">
+  <div class="nav-left">
+    <div class="logo"><i class="bi bi-send"></i> GeoTracker</div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="tabs">
+      <a class="tab">Inicio</a>
+      <a class="tab active">Rutas</a>
+      <a class="tab">Historial de Trayecto</a>
+      <a class="tab">Usuarios</a>
+      <a class="tab">Vehículos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="usuarios-page">
+
+  <div class="header">
+    <h2 class="titulo">Gestión de Usuarios</h2>
+    <p class="subtitulo">Administra los usuarios del sistema</p>
+  </div>
+
+  <div class="usuarios-toolbar">
+    <input type="text" placeholder="🔍 Buscar usuario..." [(ngModel)]="search">
+    <button class="btn primary" (click)="abrirModal()">
+      <i class="bi bi-plus-lg"></i> Agregar Usuario
+    </button>
+  </div>
+
+  <div class="grid stats">
+    <div class="card stat-card">
+      <p class="label">Total Usuarios</p>
+      <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card stat-card green">
+      <p class="label">Activos</p>
+      <h2>{{ activos }}</h2>
+    </div>
+
+    <div class="card stat-card gray">
+      <p class="label">Inactivos</p>
+      <h2>{{ inactivos }}</h2>
+    </div>
+  </div>
+
+  <div class="card tabla-usuarios">
+    <h3 class="section-title">Lista de Usuarios</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of filtrarUsuarios()">
+          <td><strong>{{ u.nombre }}</strong></td>
+          <td>{{ u.usuario }}</td>
+          <td>{{ u.correo }}</td>
+          <td><span class="tag">{{ u.rol }}</span></td>
+
+          <td>
+            <span class="estado"
+                  [ngClass]="{ 'activo': u.estado === 'Activo', 'inactivo': u.estado === 'Inactivo' }">
+              {{ u.estado }}
+            </span>
+          </td>
+
+          <td>
+            <i class="bi bi-pencil editar"></i>
+            <i class="bi bi-trash eliminar"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</main>
+
+<!-- =========================
+     MODAL (CORRECTO)
+========================= -->
+<div class="modal-backdrop" *ngIf="modalAbierto">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>Agregar Usuario</h2>
+      <i class="bi bi-x-lg close-icon" (click)="cerrarModal()"></i>
+    </div>
+
+    <p class="modal-subtitle">Completa los datos para crear un nuevo usuario</p>
+
+    <div class="modal-body">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Ej: Juan Pérez" [(ngModel)]="form.nombre">
+
+      <label>Nombre de usuario</label>
+      <input type="text" placeholder="Ej: jperez" [(ngModel)]="form.usuario">
+
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="Ej: juan.perez@example.com" [(ngModel)]="form.correo">
+
+      <label>Contraseña</label>
+      <div class="input-password">
+        <input type="password" [(ngModel)]="form.password">
+        <i class="bi bi-eye"></i>
+      </div>
+
+      <label>Rol</label>
+      <select [(ngModel)]="form.rol">
+        <option value="Propietario">Propietario</option>
+        <option value="Chofer">Chofer</option>
+      </select>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn cancel" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn primary" (click)="guardarUsuario()">Guardar</button>
+    </div>
+
+  </div>
+</div>

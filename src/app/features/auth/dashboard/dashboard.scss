@@ -1,0 +1,255 @@
+:host {
+  display: block;
+  background: #f5f7fa;
+  color: #1e293b;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+.header p {
+  color: #6b7280;
+}
+
+/* ===== Navbar Estilo SaaS ===== */
+.nav {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+}
+
+.nav-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  gap: 14px;
+}
+
+/* 🔥 Badge desvíos */
+.alerta-desvio {
+  background: #dc2626;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  transition: .2s;
+}
+
+.alerta-desvio:hover {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+
+/* Panel */
+.panel-desvios {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  width: 260px;
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.15);
+  z-index: 50;
+}
+
+.panel-desvios h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.item-desvio {
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.item-desvio:last-child {
+  border-bottom: none;
+}
+
+.cerrar {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px;
+  background: #1e293b;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cerrar:hover {
+  opacity: .85;
+}
+
+.tabs {
+  display: flex;
+  gap: 18px;
+}
+
+.tab {
+  text-decoration: none;
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.tab.active {
+  background-color: #10b981;
+  color: white;
+  font-weight: 600;
+}
+
+/* Tarjetas */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-bottom: 32px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.035);
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.label {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.delta {
+  font-size: 0.9rem;
+  color: #10b981;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.bottom {
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+
+/* Rutas recientes */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.rutas-recientes .label {
+  margin-bottom: 14px;
+}
+
+.ruta {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tarjeta de alertas */
+.alert-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.alert-card .section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-card i {
+  color: #dc2626;
+}
+
+.alert-item {
+  background: #fee2e2;
+  border-left: 4px solid #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.alert-info strong {
+  color: #b91c1c;
+}
+
+.alert-info span {
+  color: #7f1d1d;
+  font-size: 14px;
+}
+
+.alert-info small {
+  display: block;
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 12px;
+}
